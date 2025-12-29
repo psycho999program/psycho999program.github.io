@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas Mágicas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', cursive;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 50%, #ffd9ec 100%);
+            color: #8a1c7c;
+            line-height: 1.6;
+            padding-bottom: 40px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Decoraciones de fondo - Flores y estrellas */
+        .flor-decorativa {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.3;
+            animation: flotar 8s infinite ease-in-out;
+        }
+        
+        .flor-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 60px;
+            color: #ff66b2;
+            transform: rotate(15deg);
+        }
+        
+        .flor-2 {
+            top: 20%;
+            right: 8%;
+            font-size: 80px;
+            color: #ff3399;
+            transform: rotate(-10deg);
+            animation-delay: 1s;
+        }
+        
+        .flor-3 {
+            bottom: 15%;
+            left: 10%;
+            font-size: 70px;
+            color: #ff4da6;
+            transform: rotate(25deg);
+            animation-delay: 2s;
+        }
+        
+        .flor-4 {
+            bottom: 25%;
+            right: 5%;
+            font-size: 50px;
+            color: #ff80bf;
+            transform: rotate(-15deg);
+            animation-delay: 3s;
+        }
+        
+        .estrella-decorativa {
+            position: absolute;
+            z-index: 0;
+            color: #ffcc00;
+            opacity: 0.4;
+            animation: brillar 3s infinite alternate;
+        }
+        
+        .estrella-1 {
+            top: 15%;
+            left: 15%;
+            font-size: 40px;
+        }
+        
+        .estrella-2 {
+            top: 5%;
+            right: 20%;
+            font-size: 35px;
+            animation-delay: 0.5s;
+        }
+        
+        .estrella-3 {
+            bottom: 10%;
+            left: 25%;
+            font-size: 45px;
+            animation-delay: 1s;
+        }
+        
+        .estrella-4 {
+            bottom: 5%;
+            right: 15%;
+            font-size: 30px;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0) rotate(15deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+        
+        @keyframes brillar {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1.2); }
+        }
+        
+        .contenido-principal {
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff66b2 0%, #ff3399 50%, #e60073 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(230, 0, 115, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .corazon-header {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 80px;
+            animation: latido 2s infinite;
+        }
+        
+        .corazon-1 {
+            top: 10px;
+            left: 10%;
+        }
+        
+        .corazon-2 {
+            top: 20px;
+            right: 15%;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px rgba(179, 0, 89, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .titulo-decorado {
+            background-color: #ffccf2;
+            padding: 5px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(230, 0, 115, 0.2);
+            border: 3px dashed #ff66b2;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid #ff99cc;
+            box-shadow: 0 5px 15px rgba(230, 0, 115, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(255, 102, 178, 0.2);
+            border: 5px solid #ffccf2;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(90deg, #ff66b2, #ff99cc, #ff66b2);
+        }
+        
+        .section:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(255, 102, 178, 0.4);
+        }
+        
+        .section-title {
+            color: #e60073;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px dotted #ff99cc;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .section-title i {
+            margin-right: 20px;
+            background-color: #ffccf2;
+            padding: 15px;
+            border-radius: 50%;
+            color: #e60073;
+            border: 3px solid #ff99cc;
+            box-shadow: 0 5px 10px rgba(230, 0, 115, 0.2);
+        }
+        
+        .titulo-flor {
+            position: absolute;
+            right: 20px;
+            color: #ff99cc;
+            font-size: 30px;
+        }
+        
+        .topic-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .topic {
+            background: linear-gradient(145deg, #fff5fa, #ffe6f2);
+            border-left: 8px solid #ff66b2;
+            padding: 25px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ffccf2;
+        }
+        
+        .topic::after {
+            content: "✨";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 20px;
+            opacity: 0.5;
+        }
+        
+        .topic:hover {
+            background: linear-gradient(145deg, #ffe6f2, #ffd9e6);
+            transform: translateX(10px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(255, 102, 178, 0.3);
+        }
+        
+        .topic h3 {
+            color: #cc0066;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .math-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            background-color: #ffccf2;
+            padding: 8px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ff99cc;
+        }
+        
+        .note {
+            background-color: #fff0f5;
+            border-left: 6px solid #ff66b2;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 15px;
+            font-style: italic;
+            border: 2px dashed #ff99cc;
+            position: relative;
+        }
+        
+        .note::before {
+            content: "💖";
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            font-size: 25px;
+            background-color: white;
+            border-radius: 50%;
+            padding: 5px;
+            border: 2px solid #ff99cc;
+        }
+        
+        .note strong {
+            color: #e60073;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .btn-tutorial {
+            background: linear-gradient(135deg, #ff66b2, #ff3399);
+            color: white;
+            border: 3px solid #ff99cc;
+        }
+        
+        .btn-tutorial:hover {
+            background: linear-gradient(135deg, #ff3399, #e60073);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(230, 0, 115, 0.4);
+        }
+        
+        .btn-exercises {
+            background: linear-gradient(135deg, #ff99cc, #ff66b2);
+            color: white;
+            border: 3px solid #ffccf2;
+        }
+        
+        .btn-exercises:hover {
+            background: linear-gradient(135deg, #ff66b2, #ff3399);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(230, 0, 115, 0.4);
+        }
+        
+        .topic-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .topic-btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 2px solid;
+        }
+        
+        .topic-btn-tutorial {
+            background-color: #ffccf2;
+            color: #cc0066;
+            border-color: #ff99cc;
+        }
+        
+        .topic-btn-tutorial:hover {
+            background-color: #ff99cc;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(255, 102, 178, 0.3);
+        }
+        
+        .topic-btn-exercises {
+            background-color: #ffe6f2;
+            color: #99004d;
+            border-color: #ff66b2;
+        }
+        
+        .topic-btn-exercises:hover {
+            background-color: #ffccf2;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(255, 102, 178, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #99004d;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #ffe6f2, #ffccf2);
+            border-radius: 30px 30px 0 0;
+            border-top: 5px solid #ff99cc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flor-footer {
+            position: absolute;
+            color: #ff99cc;
+            font-size: 40px;
+            opacity: 0.5;
+        }
+        
+        .flor-footer-1 {
+            top: 10px;
+            left: 10%;
+        }
+        
+        .flor-footer-2 {
+            top: 10px;
+            right: 10%;
+        }
+        
+        .estrella-footer {
+            position: absolute;
+            bottom: 15px;
+            color: #ffcc00;
+            font-size: 25px;
+            opacity: 0.6;
+            animation: brillar 2s infinite alternate;
+        }
+        
+        .estrella-footer-1 {
+            left: 20%;
+        }
+        
+        .estrella-footer-2 {
+            right: 20%;
+            animation-delay: 1s;
+        }
+        
+        @media (max-width: 768px) {
+            .topic-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .flor-decorativa, .estrella-decorativa {
+                display: none;
+            }
+        }
+        
+        /* Efecto de confeti al hacer clic */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #ff66b2;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoraciones de fondo -->
+    <div class="flor-decorativa flor-1">🌸</div>
+    <div class="flor-decorativa flor-2">💮</div>
+    <div class="flor-decorativa flor-3">🏵️</div>
+    <div class="flor-decorativa flor-4">🌺</div>
+    
+    <div class="estrella-decorativa estrella-1">⭐</div>
+    <div class="estrella-decorativa estrella-2">🌟</div>
+    <div class="estrella-decorativa estrella-3">✨</div>
+    <div class="estrella-decorativa estrella-4">💫</div>
+    
+    <div class="contenido-principal">
+        <header>
+            <div class="corazon-header corazon-1">💖</div>
+            <div class="corazon-header corazon-2">💗</div>
+            
+            <h1><span class="titulo-decorado"><i class="fas fa-magic"></i> Matemáticas Mágicas</span></h1>
+            <p class="subtitle">¡Aprende matemáticas de forma divertida con colores vibrantes, flores y estrellas!</p>
+        </header>
+        
+        <div class="container">
+            <!-- Sección de Números -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-sort-numeric-up"></i> Números
+                    <span class="titulo-flor">🌼</span>
+                </h2>
+                
+                <div class="topic-container">
+                    <!-- Secuencia de números -->
+                    <div class="topic">
+                        <h3><span class="math-icon">1️⃣</span> Secuencia de números (1,2,3,4,5....100)</h3>
+                        <p>Aprende a contar en secuencia hasta el 100 y familiarízate con el orden de los números.</p>
+                        <div class="topic-buttons">
+                            <a href="https://la.ixl.com/matematicas/1-grado/contar-hacia-delante-y-hacia-atras-hasta-100?_gl=1*1rcc0r9*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Suma -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➕</span> Suma</h3>
+                        <p>Operación matemática que consiste en combinar o añadir dos o más números para obtener una cantidad total.</p>
+                        <div class="note">
+                            <strong>Nota:</strong> La suma se vuelve fácil cuando se enseña en secuencia de 5 teniendo en cuenta las unidades y decenas.
+                        </div>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?feature=shared&v=oexd_Dfic_Q" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/1-grado/seleccionar-la-suma-que-coincide-con-el-dibujo?_gl=1*1ofq6lb*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Resta -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➖</span> Resta</h3>
+                        <p>Operación matemática que consiste en quitar una cantidad de otra para encontrar la diferencia entre dos números.</p>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=42vjqtleG9E" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/1-grado/operaciones-relacionadas-de-resta?_gl=1*e4f36k*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiplicación -->
+                    <div class="topic">
+                        <h3><span class="math-icon">✖️</span> Multiplicación</h3>
+                        <p>Operación matemática que consiste en sumar un número tantas veces como indica otro número.</p>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=YFtEaVw5k1A" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/2-grado/operaciones-de-multiplicacion-hasta-5?_gl=1*1n1q0m0*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- División -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➗</span> División</h3>
+                        <p>Operación matemática que consiste en repartir una cantidad en partes iguales.</p>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=iA0fP4tL67s" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/2-grado/operaciones-de-division-para-el-2-el-3-y-el-4?_gl=1*1n1q0m0*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Fracciones -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-divide"></i> Fracciones
+                    <span class="titulo-flor">🌷</span>
+                </h2>
+                
+                <div class="note">
+                    <strong>Notas importantes:</strong><br>
+                    1. La suma se vuelve fácil cuando se enseña en secuencia de 5 teniendo en cuenta las unidades y decenas.<br>
+                    2. La fracción impropia es cuando ya es un entero o mayor a un entero.
+                </div>
+                
+                <div class="topic-container">
+                    <!-- Suma de fracciones -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➕</span> Suma de fracciones</h3>
+                        <p>Operación que combina fracciones para obtener un resultado total.</p>
+                        <div class="note">
+                            <strong>Nota:</strong> La suma de fracciones se suman literalmente. Si los denominadores son iguales se suman los numeradores. Si son diferentes se igualan utilizando el mínimo común múltiplo.
+                        </div>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=iA0fP4tL67s" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/4-grado/sumar-fracciones-con-denominadores-diferentes?_gl=1*1a35dp6*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Resta de fracciones -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➖</span> Resta de fracciones</h3>
+                        <p>Operación que encuentra la diferencia entre dos fracciones.</p>
+                        <div class="note">
+                            <strong>Nota:</strong> Siempre el resultado es propio no se simplifica y si es necesario simplificar se utiliza el máximo común divisor para llegar a su mejor resultado.
+                        </div>
+                        <div class="topic-buttons">
+                            <a href="https://la.ixl.com/matematicas/4-grado/restar-fracciones-con-denominadores-diferentes-usando-modelos?_gl=1*197jc87*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiplicación de fracciones -->
+                    <div class="topic">
+                        <h3><span class="math-icon">✖️</span> Multiplicación de fracciones</h3>
+                        <p>Operación que combina fracciones mediante la multiplicación de numeradores y denominadores.</p>
+                        <div class="topic-buttons">
+                            <a href="https://la.ixl.com/matematicas/5-grado/multiplicar-fracciones?_gl=1*1g7e6fo*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- División de fracciones -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➗</span> División de fracciones</h3>
+                        <p>Operación que divide una fracción entre otra.</p>
+                        <div class="note">
+                            <strong>Nota:</strong> La división de fracciones se multiplica cruzado y siempre se convierte mixtas a impropias.
+                        </div>
+                        <div class="topic-buttons">
+                            <a href="https://la.ixl.com/matematicas/5-grado/dividir-fracciones?_gl=1*zzxfdq*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Números con punto decimal -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-decimal-point"></i> Números con punto decimal
+                    <span class="titulo-flor">🌹</span>
+                </h2>
+                
+                <div class="topic-container">
+                    <!-- Suma de números con punto decimal -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➕</span> Suma de números con punto decimal</h3>
+                        <p>Operación que combina números decimales para obtener un total.</p>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=QvpogAMb-og" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/4-grado/sumar-decimales?_gl=1*11tufl0*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Resta de números con punto decimal -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➖</span> Resta de números con punto decimal</h3>
+                        <p>Operación que encuentra la diferencia entre dos números decimales.</p>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=BYF0DMRAhjY" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/4-grado/restar-decimales?_gl=1*rko8dj*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiplicación de números con punto decimal -->
+                    <div class="topic">
+                        <h3><span class="math-icon">✖️</span> Multiplicación de números con punto decimal</h3>
+                        <p>Operación que combina números decimales mediante la multiplicación.</p>
+                        <div class="topic-buttons">
+                            <a href="https://www.youtube.com/watch?v=shXj-YCWWeM" target="_blank" class="topic-btn topic-btn-tutorial">
+                                <i class="fas fa-play-circle"></i> Tutorial
+                            </a>
+                            <a href="https://la.ixl.com/matematicas/5-grado/multiplicar-decimales?_gl=1*yv5bkk*_up*MQ..&gclid=CjwKCAiAlrXJBhBAEiwA-5pgwoiQDeftOosGChn5Ftm7dkgWUp-e0eywGF7bL_Vt1-UWqs5Kh4XpaxoC7N8QAvD_BwE&gbraid=0AAAAADrr3ArxxGDdmb2Zb3yyK4JQybgWX" target="_blank" class="topic-btn topic-btn-exercises">
+                                <i class="fas fa-dumbbell"></i> Ejercicios
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- División de números con punto decimal -->
+                    <div class="topic">
+                        <h3><span class="math-icon">➗</span> División de números con punto decimal</h3>
+                        <p>
